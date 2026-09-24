@@ -36,11 +36,16 @@ export default async function PublicReceiptPage({
   const width = print === '58' ? 58 : 80;
 
   return (
-    <main id="public-receipt" className="mx-auto my-8 max-w-sm rounded-lg bg-white p-5 text-black">
-      <ParkingReceiptView receipt={receipt} />
-      <ReceiptDownloads receipt={receipt} />
-      <ReceiptPrint width={width} autoPrint={print === '58' || print === '80'} />
-    </main>
+    <div className="min-h-dvh px-4 py-6 sm:py-10">
+      <main
+        id="public-receipt"
+        className="mx-auto max-w-[400px] rounded-2xl bg-white p-6 text-black shadow-[0_1px_3px_rgba(0,0,0,0.06),0_12px_32px_rgba(0,0,0,0.10)] ring-1 ring-black/5"
+      >
+        <ParkingReceiptView receipt={receipt} />
+        <ReceiptDownloads receipt={receipt} />
+        <ReceiptPrint width={width} autoPrint={print === '58' || print === '80'} />
+      </main>
+    </div>
   );
 }
 

@@ -42,9 +42,9 @@ export function ReceiptDownloads({ receipt }: { receipt: ParkingReceiptSnapshot 
       if (!(error instanceof Error && error.name === 'AbortError')) { setPreview(true); setError('Podés descargar la imagen o mantenerla presionada para guardarla.'); }
     }
   }
-  const button = 'block w-full rounded-lg border border-neutral-300 px-3 py-3 text-center text-sm font-medium disabled:opacity-50';
-  return <section className="receipt-print-controls mt-5 space-y-2 border-t border-neutral-300 pt-4" aria-label="Guardar comprobante">
-    <button type="button" className={`${button} bg-black text-white`} disabled={!image || busy} onClick={downloadPdf}>{busy ? 'Generando PDF…' : 'Descargar PDF'}</button>
+  const button = 'block w-full rounded-xl border border-neutral-300 px-4 py-3 text-center text-sm font-semibold transition-colors hover:bg-neutral-50 disabled:opacity-50';
+  return <section className="receipt-print-controls mt-6 space-y-2 border-t border-dashed border-neutral-300 pt-5" aria-label="Guardar comprobante">
+    <button type="button" className={`${button} border-black bg-black text-white hover:bg-neutral-800`} disabled={!image || busy} onClick={downloadPdf}>{busy ? 'Generando PDF…' : 'Descargar PDF'}</button>
     {image ? <a href={image.url} download={image.file.name} className={button}>Descargar imagen</a> : <button type="button" className={button} disabled>Preparando imagen…</button>}
     {image?.shareable && <button type="button" className={button} onClick={share}>Compartir / guardar imagen</button>}
     {image && <button type="button" className="w-full py-2 text-sm underline" onClick={() => setPreview(value => !value)}>{preview ? 'Ocultar imagen' : 'Ver imagen para guardar'}</button>}
