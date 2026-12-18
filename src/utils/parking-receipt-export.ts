@@ -102,6 +102,8 @@ export async function receiptImage(receipt: ParkingReceiptSnapshot): Promise<Blo
 
   paragraph(receipt.parkingName, { font: 'bold 40px Arial', size: 40 });
   if (receipt.address) paragraph(receipt.address, { font: '22px Arial', color: MUTED, size: 22, gap: 6 });
+  // El teléfono de contacto de la empresa, para llamar sin buscarlo.
+  if (receipt.contactPhone) paragraph(`Tel. ${receipt.contactPhone}`, { font: 'bold 22px Arial', size: 22, gap: 4 });
 
   rule();
 
